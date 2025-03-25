@@ -10,41 +10,15 @@ This is a simplified Django-based School Management System that supports three t
 
 ---
 
-## 🚀 Features (First Iteration)
+## Features (First Iteration)
 
-✅ User Login (Admin / Teacher / Student)  
-✅ Admin can add student accounts  
-✅ Student and Teacher dashboards  
-
----
-
-## 📁 Project Structure
-
-```
-school_management_system/
-├── manage.py
-├── schoolapp/
-│   ├── admin.py
-│   ├── models.py
-│   ├── views.py
-│   ├── forms.py
-│   ├── urls.py
-│   └── templates/
-│       ├── login.html
-│       ├── add_student.html
-│       ├── teacher_dashboard.html
-│       └── student_dashboard.html
-├── schoolwebsite/
-│   ├── settings.py
-│   ├── urls.py
-│   └── ...
-├── db.sqlite3
-└── requirements.txt
-```
+User Login (Admin / Teacher / Student)  
+Admin can add student accounts  
+Student and Teacher dashboards  
 
 ---
 
-## 🛠️ Setup Instructions
+##  Setup Instructions
 
 1. **Navigate to the project folder**
    cd "Group 4 Final/Group 4 Final/school_management_system"
