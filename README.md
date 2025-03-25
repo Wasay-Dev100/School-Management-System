@@ -21,31 +21,34 @@ Student and Teacher dashboards
 ##  Setup Instructions
 
 1. **Navigate to the project folder**
+   ```bash
    cd "Group 4 Final/Group 4 Final/school_management_system"
-  
-2. **Create a virtual environment (optional but recommended)**
+   ```
+   
+3. **Create a virtual environment (optional but recommended)**
+   ```bash
    python -m venv venv
    venv\Scripts\activate  # Windows
    # source venv/bin/activate  # Mac/Linux
    ```
 
-3. **Install dependencies**
+4. **Install dependencies**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Run migrations**
+5. **Run migrations**
    ```bash
    python manage.py makemigrations
    python manage.py migrate
    ```
 
-5. **Create a superuser (admin)**
+6. **Create a superuser (admin)**
    ```bash
    python manage.py createsuperuser
    ```
 
-6. **Start the development server**
+7. **Start the development server**
    python manage.py runserver
 ## Default URLs
 
