@@ -24,7 +24,6 @@ Student and Teacher dashboards
    cd "Group 4 Final/Group 4 Final/school_management_system"
   
 2. **Create a virtual environment (optional but recommended)**
-
    python -m venv venv
    venv\Scripts\activate  # Windows
    # source venv/bin/activate  # Mac/Linux
