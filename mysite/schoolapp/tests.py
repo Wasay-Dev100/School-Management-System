@@ -17,4 +17,8 @@ class AuthTestCase(TestCase):
     def test_student_login(self):
         response = self.client.post('/login/', {'username': 'student1', 'password': 'studpass'})
         self.assertEqual(response.status_code, 302)
+    
+    def test_teacher_login(self):
+        response = self.client.post('/login/', {'username': 'teacher1', 'password': 'teachpass'})
+        self.assertEqual(response.status_code, 302)
 
