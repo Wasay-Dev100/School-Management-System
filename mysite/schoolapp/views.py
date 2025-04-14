@@ -12,6 +12,7 @@ from django.core.files.storage import FileSystemStorage
 from .templatetags import get_dict
 from django.http import JsonResponse
 
+
 def index(request):
     return render(request, 'index.html')
 
