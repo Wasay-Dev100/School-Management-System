@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
-from .models import Teacher_login_informa, Student, store_email_teach_new, store_email_stu_new, Student_courses_with_Teacher_name, Grade_Student, Teacher_Assignment_upload_File, Student_Submit_Assignment_pro, Assignment_Comments
+from .models import Teacher_login_informa, Student, store_email_teach_new, store_email_stu_new, Student_courses_with_Teacher_name
 from django.contrib.auth.models import User
 from .models import Course, Enrollment
 from django.contrib import messages
@@ -12,81 +12,56 @@ from django.core.files.storage import FileSystemStorage
 from .templatetags import get_dict
 from django.http import JsonResponse
 
-
-
-
 def index(request):
-
     return render(request, 'index.html')
-
 
 def login_func(request):
     if request.method == 'POST':
         log_ID = request.POST['log_ID']
         log_password = request.POST['log_password']
-
         stu_matching= Student.matching_loging_stu(log_ID)
         teacher_matching= Teacher_login_informa.matching_loging_teacher(log_ID)
-
         if stu_matching:
-
             if stu_matching.Student_pass == log_password:
                 request.session['Stu_id'] = stu_matching.Student_ID
                 request.session['Stu_name'] = stu_matching.Student_Name
-
                 return redirect('index')
-
             else:
                 messages.error(request, "Password is incorrect")
                 return render(request, 'login.html')
-
         elif teacher_matching:
             if teacher_matching.Teacher_pass == log_password:
                 request.session['Teacher_id'] = teacher_matching.Teacher_ID
                 request.session['Teacher_name'] = teacher_matching.Teacher_Name
                 request.session['Teacher_pass'] = teacher_matching.Teacher_pass
-
                 return redirect('index')
-
             else:
                 messages.error(request, "Password is incorrect")
                 return render(request, 'login.html')
-
         else:
             messages.error(request, "User ID is incorrect")
             return render(request, 'login.html')
-
     else:
         return render(request, 'login.html')
-
-
 def profile(request):
     if request.method == "POST":
         get_id_show= request.POST.get('get_id_show')
-
-
         check_user_id = store_email_teach_new.matching_show_teacher(get_id_show)
         check_user_id_stu = store_email_stu_new.matching_show_stu(get_id_show)
-
         if check_user_id:
             profile_email = check_user_id.Teacher_email
             d1 = {'profile_email': profile_email}
             return render(request, 'profile.html', d1)
-
         elif check_user_id_stu:
             profile_email = check_user_id_stu.Student_email
             d1 = {'profile_email': profile_email}
             return render(request, 'profile.html', d1)
-
         else:
-
             no_email="No Email Added !! Go to Settings to add email or click here."
             d2 = {'no_email': no_email}
             return render(request, 'profile.html', d2)
     else:
         return render(request, 'profile.html')
-
-
 def settings(request):
     if request.method == "POST":
         # get some values
@@ -101,17 +76,13 @@ def settings(request):
         if user_id_uniq==add_email_user_id:
             # chech if already added a email
             check_email = store_email_teach_new.matching_show_teacher(add_email_user_id)
-
             check_email_stu = store_email_stu_new.matching_show_stu(add_email_user_id)
-
             if check_email:
                 messages.error(request, "Oh !! You Already Added your Email !! No need to add email. Go to your Profile. ")
                 return redirect('settings')
-
             elif check_email_stu:
                 messages.error(request,"Oh !! You Already Added your Email !! No need to add email. Go to your Profile. ")
                 return redirect('settings')
-
             else:
                 # matching user id to login informations
                 teacher_matching_add_email = Teacher_login_informa.matching_loging_teacher(add_email_user_id)
@@ -227,8 +198,6 @@ def check_user_student(request):
     else:
         return redirect('/')
 
-
-
 def update_change_password(request, pk):
     teach = Teacher_login_informa.objects.get(Teacher_ID=pk)
 
@@ -268,19 +237,10 @@ def stu_course(request):
 
        
         stu_id_page_username = get_course_name.course
-        # print(stu_id_page_username)
-
         teacher_id_course = Student_courses_with_Teacher_name.objects.get(course=stu_id_page_username)
-        # print(teacher_id_course.Teacher_ID)
-        # print(teacher_id_course.id)
-
         get_id_course_stud = teacher_id_course.id
-
         teacher_ns_interface = teacher_id_course.Teacher_ID
-
         teacher_name_course = Teacher_login_informa.objects.get(Teacher_ID=teacher_ns_interface)
-        # print(teacher_name_course.Teacher_Name)
-
         teacher_ns_interface12 = teacher_name_course.Teacher_Name
 
         repDict = {}
@@ -302,16 +262,9 @@ def stu_course(request):
 def sir_course(request):
     if request.method == "POST":
         teach_course_id=request.POST.get('teach_course_id')
-        # print(teach_course_id)
-
         get_id_teach = Teacher_login_informa.objects.get(Teacher_ID=teach_course_id)
-        # print(get_id_teach.id)
-
         get_id_teach_id = get_id_teach.id
-
         get_course_name_th = Student_courses_with_Teacher_name.objects.filter(Teacher_ID=get_id_teach_id)
-        # print(get_course_name_th)
-
         context1 = {'get_course_name_t_cours':get_course_name_th}
 
         return render(request, 'teacher_page.html', context1)
@@ -376,9 +329,6 @@ def course_seat_count(request, course_id):
     course = Course.objects.get(id=course_id)
     return JsonResponse({'seats_remaining': course.seats_remaining()})
 
-
 def logout_func(request):
     request.session.clear()
     return redirect('login')
-
-
