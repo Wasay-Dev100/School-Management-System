@@ -90,7 +90,7 @@ class Instructor(models.Model):
 class Course(models.Model):
     course = models.CharField(max_length=200)
     instructor = models.CharField(max_length=100, blank=True, null=True)
-    schedule = models.CharField(max_length=100, blank=True, null=True)  # e.g., "Mon & Wed 10-11 AM"
+    schedule = models.CharField(max_length=100, blank=True, null=True) 
     location = models.CharField(max_length=100, blank=True, null=True)
 
     def __str__(self):
@@ -98,11 +98,8 @@ class Course(models.Model):
 
     def seats_remaining(self):
         max_seats = 30
-        current_enrollments = self.students.count()  # use the related_name from Enrollment
+        current_enrollments = self.students.count()  
         return max_seats - current_enrollments
-
-
-    
 
 class Enrollment(models.Model):
     student = models.ForeignKey(Student, on_delete=models.CASCADE)
