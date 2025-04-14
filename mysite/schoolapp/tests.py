@@ -4,6 +4,7 @@ from django.urls import reverse
 from schoolapp.models import Teacher_login_informa
 from schoolapp.models import Student, Student_courses_with_Teacher_name
 
+
 class StudentViewsTest(TestCase):
     def setUp(self):
         self.client = Client()
