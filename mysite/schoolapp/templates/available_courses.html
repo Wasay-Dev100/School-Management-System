@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block body %}
+  <h2>Available Courses</h2>
+  {% for course in courses %}
+  <div class="card p-3 my-3 border">
+    <h4>{{ course.course }}</h4>
+    <p><strong>Instructor:</strong> {{ course.instructor }}</p>
+    <p><strong>Course timings:</strong> {{ course.schedule }}</p>
+    <p><strong>Class Location:</strong> {{ course.location }}</p>
+    <p><strong>Seats remaining:</strong> <span id="seats-{{ course.id }}">{{ course.seats_remaining }}</span></p>
+
+    <!-- Enroll Button -->
+    <form method="post" action="{% url 'enroll_course' course.id %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-success mt-2">Enroll</button>
+    </form>
+  </div>
+
+  <!-- Live Seat Update Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setInterval(() => {
+        fetch("{% url 'seat_count' course.id %}")
+          .then(response => response.json())
+          .then(data => {
+            document.getElementById("seats-{{ course.id }}").innerText = data.seats_remaining;
+          });
+      }, 5000);
+    });
+  </script>
+  {% empty %}
+    <p>No available courses to enroll.</p>
+  {% endfor %}
+{% endblock %}
+

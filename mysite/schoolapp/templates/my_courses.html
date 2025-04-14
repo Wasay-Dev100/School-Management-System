@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block body %}
+  <div class="container mt-4">
+    <h2>My Enrolled Courses</h2>
+
+    {% if enrollments %}
+      <div class="row">
+        {% for enrollment in enrollments %}
+          <div class="col-md-6 mb-3">
+            <div class="card p-3">
+              <h5>{{ enrollment.course.name }}</h5>
+              <p><strong>Instructor:</strong> {{ enrollment.course.instructor }}</p>
+              <p><strong>Schedule:</strong> {{ enrollment.course.schedule }}</p>
+              <p><strong>Location:</strong> {{ enrollment.course.location }}</p>
+              <p><strong>Enrolled On:</strong> {{ enrollment.date_enrolled }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted">You are not enrolled in any courses yet.</p>
+    {% endif %}
+  </div>
+{% endblock %}
