@@ -1,9 +1,6 @@
 from django.contrib.auth.models import User
 from django.db import models
 from django.utils import timezone
-
-# Create your models here.
-
 class Teacher_login_informa(models.Model):
     Teacher_ID = models.CharField(max_length=50)
     Teacher_Name = models.CharField(max_length=255)
@@ -114,4 +111,3 @@ class Enrollment(models.Model):
 
     class Meta:
         unique_together = ('student', 'course')
-# Create your models here.
