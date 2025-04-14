@@ -15,10 +15,6 @@ class StudentViewsTest(TestCase):
         self.course = Student_courses_with_Teacher_name.objects.create(
             course="Math 101",
             Teacher_ID = self.teacher
-            #instructor="Dr. Smith",
-            
-            #schedule="Mon-Wed 10AM",
-            #location="Room 101"
         )
         self.student = Student.objects.create(
             Student_ID="stu123",
@@ -45,9 +41,7 @@ class StudentViewsTest(TestCase):
     def test_my_enrolled_courses_view(self):
         response = self.client.get(reverse("my_courses"))
         self.assertEqual(response.status_code, 200)
-
-
-
+        
 class TeacherViewsTest(TestCase):
     def setUp(self):
         self.client = Client()
@@ -62,9 +56,6 @@ class TeacherViewsTest(TestCase):
         response = self.client.get(reverse("sir_course"))
         self.assertEqual(response.status_code, 302)
 
-    '''def test_grading_page_view(self):
-        response = self.client.get(reverse("grading_page"))
-        self.assertIn(response.status_code, [200, 302])'''
 class AdminGenericViewsTest(TestCase):
     def setUp(self):
         self.client = Client()
