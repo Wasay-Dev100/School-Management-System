@@ -10,6 +10,7 @@ class Teacher_login_informa(models.Model):
         verbose_name_plural = "Teachers Information"
     def __str__(self):
         return self.Teacher_ID
+        
 
     @staticmethod
     def matching_loging_teacher(userID):
