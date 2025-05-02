@@ -7,4 +7,3 @@ admin.site.register(Teacher_login_informa)
 admin.site.register(Student_courses_with_Teacher_name)
 admin.site.register(Student)
 admin.site.register(Employee)
-
