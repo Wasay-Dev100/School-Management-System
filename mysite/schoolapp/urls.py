@@ -22,3 +22,4 @@ urlpatterns = [
     path('my-courses/', views.my_enrolled_courses, name='my_courses'),
     path('courses/seats/<int:course_id>/', views.course_seat_count, name='seat_count'),
 ]
+
