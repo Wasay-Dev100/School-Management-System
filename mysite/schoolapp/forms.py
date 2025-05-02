@@ -13,5 +13,3 @@ class chg_pass_stu(ModelForm):
     class Meta:
         model = Student
         fields = ['Student_pass']
-
-
