@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+
+{% block title %}Assignment{% endblock %}
+
+{% block body %}
+{% load humanize %}
+{% load get_dict %}
+
+<div class="row container pt-5 ml-5 mr-5 pr-5">
+  <div class="col-3">
+    <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+      <a class="nav-link active" id="v-pills-home-tab" data-toggle="pill" href="#v-pills-home" role="tab" aria-controls="v-pills-home" aria-selected="true">List of Students</a>
+      <a class="nav-link" id="v-pills-profile-tab" data-toggle="pill" href="#v-pills-profile" role="tab" aria-controls="v-pills-profile" aria-selected="false">Current Assignment</a>
+      <a class="nav-link" id="v-pills-messages-tab" data-toggle="pill" href="#v-pills-messages" role="tab" aria-controls="v-pills-messages" aria-selected="false">Submitted Assignments</a>
+      <a class="nav-link" id="v-pills-settings-tab" data-toggle="pill" href="#v-pills-settings" role="tab" aria-controls="v-pills-settings" aria-selected="false">Grades</a>
+      <a class="nav-link" id="v-pills-communications-tab" data-toggle="pill" href="#v-pills-communications" role="tab" aria-controls="v-pills-communications" aria-selected="false">Communications</a>
+    </div>
+  </div>
+
+  <div class="col-9">
+    <div class="tab-content" id="v-pills-tabContent">
+
+      <!-- List of Students -->
+      <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
+        <form class="container ml-5 mb-4" action="/add_assignment" method="POST">
+          {% csrf_token %}
+          <input name="get_course_name_cors" type="hidden" value="{{get_course_name}}">
+          <button type="submit" class="btn btn-outline-info btn-sm">Create Assignment for {{get_id_course_course_name}}</button>
+        </form>
+
+        {% if stu_course_all_stu %}
+          {% for m in stu_course_all_stu %}
+            <div class="card mb-3 ml-5" style="max-width: 840px;">
+              <div class="row no-gutters">
+                <div class="col-md-4">
+                  <img src="/media/uploads/student_user.png" class="rounded profile-pic mt-2 ml-5 mb-2" alt="user" height="120" width="140">
+                </div>
+                <div class="col-md-8">
+                  <div class="card-body">
+                    <h5 class="card-title">Student ID : {{m}}</h5>
+                    <form action="/stu_id_details" method="POST">
+                      {% csrf_token %}
+                      <input type="hidden" name="get_id_stu_details" value="{{m}}">
+                      <button type="submit" class="btn btn-outline-success btn-sm">See Student Details</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <span class="text-muted container pt-5 pl-5 ml-4">No Students in This Course!</span>
+        {% endif %}
+      </div>
+
+      <!-- Current Assignment -->
+      <div class="tab-pane fade" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab">
+        {% if get_assignment %}
+          {% for n in get_assignment %}
+            <table class="table table-striped pt-5 mt-5 mb-5">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>{{n.Assignment_name}}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th>Course Name</th><td>{{n.course}}</td></tr>
+                <tr><th>Publish Date</th><td>{{n.date|date:"M d, Y"}}</td></tr>
+                <tr><th>Due Date</th><td>{{n.due_date|date:"M d, Y"}}</td></tr>
+                <tr><th>Title</th><td>{{n.title}}</td></tr>
+                <tr><th>Details</th><td>{{n.Details}}</td></tr>
+                <tr><th>Attachment</th><td><a href="{{n.attachment}}" class="btn btn-info btn-sm" target="_blank">Download</a></td></tr>
+                <tr><th>Resource</th><td>{{n.resource}}</td></tr>
+                <tr><th>Grade</th><td>{{n.Out_Of_Grade}}</td></tr>
+              </tbody>
+            </table>
+          {% endfor %}
+        {% else %}
+          <span class="text-muted container pt-5 pl-5 ml-4">No Assignments Available</span>
+        {% endif %}
+      </div>
+
+      <!-- Submitted Assignments -->
+      <div class="tab-pane fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab">
+        {% if get_submit_ass_fs_tt %}
+          {% for get_submit_ass in get_submit_ass_fs_tt %}
+            <div class="card mb-3 ml-5 mt-5" style="max-width: 640px;">
+              <div class="row no-gutters">
+                <div class="col-md-4">
+                  <img src="/media/uploads/student_user.png" class="rounded profile-pic mt-3 ml-5 mb-2" alt="user" height="90" width="110">
+                </div>
+                <div class="col-md-8">
+                  <div class="card-body">
+                    <h5 class="card-title">
+                      Student ID: {{ get_submit_ass.Student_ID }} | Assignment: <span class="text-muted">{{ get_submit_ass.Assignment_name }}</span>
+                    </h5>
+
+                    <a href="{{get_submit_ass.attachment}}" class="btn btn-info btn-sm" target="_blank"><small>View Assignment</small></a>
+
+                    <form class="pt-2" method="POST" action="/grading_page">
+                      {% csrf_token %}
+                      <input type="hidden" name="stu_id_grade" value="{{get_submit_ass.Student_ID}}">
+                      <input type="hidden" name="stu_course_grade" value="{{get_submit_ass.course}}">
+                      <input type="hidden" name="stu_total_grade" value="{{get_assignment12.Out_Of_Grade}}">
+                      {% for i in get_assignment %}
+                        <input type="hidden" name="stu_ass_name_grade" value="{{i.Assignment_name}}">
+                      {% endfor %}
+
+                      {% if graded_students|get_item:get_submit_ass.Student_ID %}
+                        <button class="btn btn-warning btn-sm" type="submit"><small>Update Grade</small></button>
+                      {% else %}
+                        <button class="btn btn-info btn-sm" type="submit"><small>Grade Student</small></button>
+                      {% endif %}
+                    </form>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <span class="text-muted container pt-5 pl-5 ml-4">No Submissions Yet!</span>
+        {% endif %}
+      </div>
+
+      <!-- Grades Tab -->
+      <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="v-pills-settings-tab">
+        {% if get_grade_all_stu_course %}
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Course Name</th>
+                <th>Assignment Name</th>
+                <th>Grade</th>
+                <th>Out of Grade</th>
+                <th>Comment</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for get_grade_all_stu in get_grade_all_stu_course %}
+                <tr>
+                  <td>{{get_grade_all_stu.Student_ID}}</td>
+                  <td>{{get_grade_all_stu.course}}</td>
+                  <td>{{get_grade_all_stu.Assignment_name}}</td>
+                  <td>{{get_grade_all_stu.Grade}}</td>
+                  <td>{{get_grade_all_stu.Out_Of_Grade}}</td>
+                  <td>{{get_grade_all_stu.grading_comment}}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <span class="text-muted container pt-5 pl-5 ml-4">No Grades Available</span>
+        {% endif %}
+      </div>
+
+      <!-- Communications Tab -->
+      <div class="tab-pane fade" id="v-pills-communications" role="tabpanel">
+        <h5>Classroom Comments</h5>
+        {% for comment in get_all_comments %}
+        <div class="border p-3 mb-3">
+          <strong>{{ comment.user }}</strong>: {{ comment.comment }}<br>
+          <small class="text-muted">{{ comment.time_comment|naturaltime }}</small>
+
+          {% if repDict|get_item:comment.serial_no %}
+            {% for reply in repDict|get_item:comment.serial_no %}
+            <div class="ml-4 mt-2 border-left pl-2">
+              <strong>{{ reply.user }}</strong>: {{ reply.comment }}
+              <br><small class="text-muted">{{ reply.time_comment|naturaltime }}</small>
+            </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+        <!-- 🆕 Reply Form -->
+        <form method="POST" action="/postComments" class="mt-3">
+          {% csrf_token %}
+          <input type="hidden" name="comment_username" value="{{ get_id_course_id_teach_name.Teacher_Name }}">
+          <input type="hidden" name="ass_id" value="{{ comment.postID }}">
+          <input type="hidden" name="serial_no" value="{{ comment.serial_no }}">
+          <input type="hidden" name="is_private" value="false">
+          <div class="form-group">
+            <textarea class="form-control" name="comment_ass" rows="2" placeholder="Reply to this comment..." required></textarea>
+          </div>
+          <button class="btn btn-sm btn-outline-primary">Reply</button>
+        </form>
+        {% endfor %}
+      
+        <!-- PRIVATE MESSAGES -->
+        <h4 class="mt-5 mb-3">Private Messages from Students</h4>
+        {% for comment in get_all_comments %}
+          {% if comment.is_private %}
+            <div class="border p-3 mb-3 bg-light">
+              <strong>{{ comment.user }}</strong> (Private): {{ comment.comment }}<br>
+              <small class="text-muted">{{ comment.time_comment|naturaltime }}</small>
+
+              {% if repDict|get_item:comment.serial_no %}
+                {% for reply in repDict|get_item:comment.serial_no %}
+                  <div class="ml-4 mt-2 border-left pl-3">
+                    <strong>{{ reply.user }}</strong>: {{ reply.comment }}
+                    <br><small class="text-muted">{{ reply.time_comment|naturaltime }}</small>
+                  </div>
+                {% endfor %}
+              {% endif %}
+
+              <!-- Private Reply Form -->
+              <form method="POST" action="/postComments" class="mt-2">
+                {% csrf_token %}
+                <input type="hidden" name="comment_username" value="{{ get_id_course_id_teach_name.Teacher_Name }}">
+                <input type="hidden" name="ass_id" value="{{ comment.postID }}">
+                <input type="hidden" name="serial_no" value="{{ comment.serial_no }}">
+                <input type="hidden" name="is_private" value="true">
+                <textarea class="form-control mb-2" name="comment_ass" rows="2" placeholder="Reply privately..." required></textarea>
+                <button class="btn btn-sm btn-outline-secondary">Reply Privately</button>
+              </form>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let profileTab = document.querySelector('#v-pills-profile-tab');
+    if (profileTab) {
+      profileTab.click();  // activate "Current Assignment"
+    }
+  });
+</script>
+{% endblock %}
