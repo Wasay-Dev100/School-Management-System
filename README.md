@@ -102,4 +102,4 @@ python manage.py test
 - Teja Sri Ambati: story cards - 3, 6, 8, 11, 12
 - Wasy: story cards - 4, 5, 6, 8, 10
 
-> For more information, refer to the documentation or contact the maintainers.
+
