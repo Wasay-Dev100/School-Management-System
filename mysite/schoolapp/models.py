@@ -123,6 +123,7 @@ class Student_Submit_Assignment_pro(models.Model):
         return self.Assignment_name
 
 
+
 class Grade_Student(models.Model):
     Student_ID = models.CharField(max_length=200)
     course = models.CharField(max_length=200)
