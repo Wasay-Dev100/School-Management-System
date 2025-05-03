@@ -1,65 +1,101 @@
-# CS5394.Group4
-CS5394.Group4
-# School Management System 
+# CS5394.Group4 – School Management System
 
-This is a simplified Django-based School Management System that supports three types of users:
+This is a Django-based **School Management System** designed to manage academic workflows involving Admins, Teachers, and Students. It includes functionality for authentication, assignments, grading, communication, and enrollment management.
 
-- **Admin**: Can log in, add students
-- **Teacher**: Can log in and view their dashboard
-- **Student**: Can log in and view their dashboard
+## 👥 User Roles
 
----
+### 🔐 Admin
+- Full control of the system
+- Create/update/delete teacher and student accounts
+- Manage courses and assignments
 
-## Features (First Iteration)
+### 👨‍🏫 Teacher
+- Login to dashboard
+- Upload assignments and resources
+- Grade student submissions
+- Post replies to student comments
 
-User Login (Admin / Teacher / Student)  
-Admin can add student accounts  
-Student and Teacher dashboards  
-
----
-
-##  Setup Instructions
-
-1. **Navigate to the extracted folder or clone the repo** 
-   ```bash
-   git clone https://git.txstate.edu/hij19/CS5394.Group4.git
-   cd 
-   ```
-   
-3. **Create a virtual environment**
-   ```bash
-   python -m venv venv
-   venv\Scripts\activate  # Windows
-   source venv/bin/activate  # Mac/Linux
-   ```
-
-4. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-5. **Run migrations**
-   ```bash
-   python manage.py makemigrations
-   python manage.py migrate
-   ```
-
-6. **Create a superuser (admin)**
-   ```bash
-   python manage.py createsuperuser
-   ```
-
-7. **Start the development server**
-   python manage.py runserver
-## Default URLs
-
-- Login Page: `http://127.0.0.1:8000/login/`
-- Admin Dashboard: `http://127.0.0.1:8000/admin/`
-- Teacher Dashboard: `http://127.0.0.1:8000/teacher_dashboard/`
-- Student Dashboard: `http://127.0.0.1:8000/student_dashboard/`
+### 👨‍🎓 Student
+- Login to dashboard
+- View available and enrolled courses
+- Submit assignments
+- Communicate with teachers via comments (public/private)
 
 ---
 
+## 🚀 Setup Instructions
 
+### 1. Clone the Repository
+```bash
+git clone https://git.txstate.edu/hij19/CS5394.Group4.git
+cd mysite
+```
 
+### 2. Create and Activate Virtual Environment
+```bash
+python -m venv venv
+venv\Scripts\activate   # Windows
+# OR
+source venv/bin/activate  # macOS/Linux
+```
 
+### 3. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Apply Migrations
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+### 5. Create Superuser (Admin)
+```bash
+python manage.py createsuperuser
+```
+
+### 6. Start Development Server
+```bash
+python manage.py runserver
+```
+
+---
+
+## 🌐 Default URLs
+
+| Page               | URL                                  |
+|--------------------|---------------------------------------|
+| Login Page         | `http://127.0.0.1:8000/login/`        |
+| Admin Dashboard    | `http://127.0.0.1:8000/admin/`        |
+| Teacher Dashboard  | `http://127.0.0.1:8000/teacher_page/` |
+| Student Dashboard  | `http://127.0.0.1:8000/stu_course/`   |
+
+---
+
+## 📦 Features
+- Admin, Teacher, and Student login
+- Role-based dashboards
+- Teacher uploads and grading
+- Student assignment submission
+- Public and private comments
+- Course enrollment & management
+
+---
+
+## 📄 Testing
+- Unit tests for views, models, and workflows
+- GUI testing using manual inspection
+- Acceptance testing mapped to story cards
+
+Run all tests with:
+```bash
+python manage.py test
+```
+
+---
+
+## 🧑‍💻 Contributors
+- Group 4 – CS5394 Software Engineering
+
+> For more information, refer to the documentation or contact the maintainers.
