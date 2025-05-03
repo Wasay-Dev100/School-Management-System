@@ -19,6 +19,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 
+
 admin.site.site_header = "School Management System"
 admin.site.site_title = "School Management System Panel"
 admin.site.index_title = "Welcome to School Management System Admin Panel"
