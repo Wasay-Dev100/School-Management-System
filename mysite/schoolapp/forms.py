@@ -8,7 +8,6 @@ class chg_pass(ModelForm):
         fields = ['Teacher_pass']
         
 
-
 class chg_pass_stu(ModelForm):
     class Meta:
         model = Student
