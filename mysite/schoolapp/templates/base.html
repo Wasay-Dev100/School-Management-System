@@ -34,6 +34,7 @@
               <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown3" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {% if request.session.Teacher_id %}
                    {{ request.session.Teacher_name }}
+                
                 {% else %}
                   Student : {{ request.session.Stu_name }}
                 {% endif %}
