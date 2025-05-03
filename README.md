@@ -15,6 +15,7 @@ This is a Django-based **School Management System** designed to manage academic 
 - Grade student submissions
 - Post replies to student comments
 
+
 ### 👨‍🎓 Student
 - Login to dashboard
 - View available and enrolled courses
