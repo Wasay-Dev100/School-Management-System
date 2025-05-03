@@ -7,6 +7,7 @@ class Teacher_login_informa(models.Model):
     Teacher_Name = models.CharField(max_length=255)
     Teacher_pass = models.CharField(max_length=255)
     profile_pic = models.ImageField(upload_to='teacher_profiles/', default='teacher_profiles/default_tea.png')
+    
     class Meta:
         verbose_name = "Teacher Information"
         verbose_name_plural = "Teachers Information"
