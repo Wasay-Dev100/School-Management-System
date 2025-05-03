@@ -6,6 +6,7 @@ from schoolapp.models import (
     Enrollment, Teacher_Assignment_upload_File, Assignment_Comments
 )
 
+
 class StudentViewsTest(TestCase):
     def setUp(self):
         self.client = Client()
