@@ -50,6 +50,7 @@ class AssignmentFlowTest(TestCase):
             Student_ID="S200", Student_Name="Alice", Student_pass="studentpass"
         )
 
+    
     def test_student_submit_assignment(self):
         session = self.client.session
         session["Stu_id"] = self.student.Student_ID
