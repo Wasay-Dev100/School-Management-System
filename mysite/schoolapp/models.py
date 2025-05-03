@@ -11,6 +11,7 @@ class Teacher_login_informa(models.Model):
     class Meta:
         verbose_name = "Teacher Information"
         verbose_name_plural = "Teachers Information"
+        
     def __str__(self):
         return self.Teacher_ID
 
