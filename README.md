@@ -22,7 +22,7 @@ Student and Teacher dashboards
 
 1. **Navigate to the extracted folder or clone the repo** 
    ```bash
-   git clone https://git.txstate.edu/
+   git clone https://git.txstate.edu/mysite
    ```
    
 3. **Create a virtual environment**
