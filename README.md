@@ -99,7 +99,7 @@ python manage.py test
 ## 🧑‍💻 Contributors
 - Amrutha Damera: story cards - 2, 5, 7, 8, 9, 13
 - Akshitha Addagatla: story cards - 1, 7, 8, 9, 11
-- Surya Teja Ambati: story cards - 3, 6, 8, 11, 12
+- Teja Sri Ambati: story cards - 3, 6, 8, 11, 12
 - Wasy: story cards - 4, 5, 6, 8, 10
 
 > For more information, refer to the documentation or contact the maintainers.
