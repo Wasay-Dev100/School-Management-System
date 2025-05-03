@@ -7,6 +7,7 @@ from schoolapp.models import (
 )
 
 
+
 class StudentViewsTest(TestCase):
     def setUp(self):
         self.client = Client()
